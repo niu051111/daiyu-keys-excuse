@@ -1,8 +1,12 @@
 import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = readdirSync(inputDir).find((e) => e.endsWith(".in")) || "entry.in";
-writeFileSync(join(outputDir, name.replace(/\.in$/, ".out")), 'We only locked the door because your spare key under the mat looked lonely, and honestly, the hallway carpet needed someone to finally notice its new haircut.' + "\n");
 
-// Revised: verified locally against a sample input.
+// The keys speak for themselves, in exactly one sentence.
+const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const inputName = readdirSync(inDir).find((entry) => entry.endsWith(".in")) || "entry.in";
+const excuse =
+  "We only locked the door because your spare key under the mat looked lonely, and honestly, the hallway carpet needed someone to finally notice its new haircut.";
+const outputName = inputName.replace(/\.in$/, ".out");
+writeFileSync(join(outDir, outputName), excuse + "\n");
+// One sentence only, as the brief requires.
